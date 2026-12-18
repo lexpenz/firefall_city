@@ -2,7 +2,8 @@
 
 Landing page, support, privacy policy and terms of use for the Tank Battle:
 Firefall City game (iPhone, iPad, Mac with Apple silicon, Android). Plain
-static HTML and one stylesheet, no build step, no scripts, no trackers.
+static HTML and one stylesheet, no build step, no trackers, and no scripts
+except the one inline script of `play/`.
 
 ## Publish on GitHub Pages
 
@@ -45,6 +46,17 @@ hero background, six terrain tiles, the menu cursor and the gallery shots
 per language. All of them are cut from the store screenshots in
 `fastlane/screenshots/` by `tools/site_images.py` in the game repo; run it
 again after retaking the screenshots.
+
+## Stage links (`play/`)
+
+`play/index.html` is where the game's links point (`TankApp.StageLink` in the
+game repo): `…/play/#s1.<stage>` holds a whole stage in the link, `#d=20261214`
+names a day's stage and `#r=7A3C9F12` a random run's seed. Its inline script
+reads the fragment in the browser (a fragment is never sent to a server), draws
+the map and offers OPEN IN THE GAME (`firefallcity://play?…`, the game's URL
+scheme) and the store page. English, Czech and Russian by the browser's
+language; `noindex`. Publish it with the game version that makes such links
+(1.3); until then nothing links to it.
 
 ## When the game is live
 

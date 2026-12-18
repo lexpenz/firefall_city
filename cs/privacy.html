@@ -39,14 +39,16 @@
   <main id="main" class="wrap doc doc-page">
     <p class="label">tank battle: firefall city</p>
     <h1 class="chunky">Zásady ochrany soukromí</h1>
-    <p class="updated">naposledy aktualizováno · 31. října 2026</p>
+    <p class="updated">naposledy aktualizováno · 18. prosince 2026</p>
 
     <div class="callout">
       <p class="label">ve zkratce</p>
       <p>
-        Tank Battle: Firefall City nemá reklamy, analytiku, účty ani sledování. Váš postup a nastavení zůstávají
-        ve vašem zařízení. Hra ve dvou komunikuje jen s druhým zařízením ve vaší místní síti. My, vývojář,
-        nesbíráme vůbec žádná data.
+        Tank Battle: Firefall City nemá reklamy, analytiku, vlastní účty ani sledování. Váš postup a nastavení
+        zůstávají ve vašem zařízení. Hra ve dvou komunikuje jen s druhým zařízením ve vaší místní síti. Game
+        Center, služba Applu, se používá, jen když ji zapnete: v nastavení hry, nebo otevřením žebříčků z
+        titulní obrazovky. My, vývojář, nedostáváme vůbec žádná data. Na Androidu
+        posílá platební knihovna Googlu společnosti Google technické údaje o zařízení (část <a href="#purchases">05</a>).
       </p>
     </div>
 
@@ -58,17 +60,20 @@
 
     <h2><span class="num">01</span>Co sbíráme</h2>
     <p>
-      Nic. Hra nemá účet ani přihlášení, nemá vlastní server a neobsahuje kód pro reklamy, analytiku ani
-      sledování. Neobsahuje žádné SDK třetích stran, která by sbírala data. Informace o vás ani o tom, jak hrajete,
-      neprodáváme, nesdílíme a ani je nedostáváme.
+      Nic. Hra nemá vlastní účet ani přihlášení, nemá vlastní server a neobsahuje kód pro reklamy, analytiku ani
+      sledování. Informace o vás ani o tom, jak hrajete, neprodáváme, nesdílíme a ani je nedostáváme. Součástí verze
+      pro Android je platební knihovna Googlu, která společnosti Google posílá některé technické údaje o zařízení;
+      které to jsou, popisuje část <a href="#purchases">05</a>.
     </p>
 
     <h2><span class="num">02</span>Co se ukládá ve vašem zařízení</h2>
     <p>Hra si ve vlastním úložišti ve vašem zařízení, a jen tam, uchovává několik věcí:</p>
     <ul>
-      <li><strong>Postup:</strong> které úrovně máte odemčené a vaše skóre.</li>
+      <li><strong>Postup:</strong> které úrovně máte odemčené, vaše skóre a medaile a počet dní v řadě.</li>
+      <li><strong>Nákupy a nátěry:</strong> co podle obchodu máte zakoupeno a jaký nátěr má váš tank.</li>
       <li><strong>Nastavení:</strong> například jazyk a zda jsou zapnuté cheaty.</li>
       <li><strong>Vaše úrovně a kampaně:</strong> ty, které postavíte nebo naimportujete.</li>
+      <li><strong>Denní připomínka:</strong> je vypnutá, dokud ji nezapnete. Připomínky si pak vaše zařízení plánuje samo: žádná služba push se nepoužívá a nikam se nic neposílá.</li>
     </ul>
     <p>
       Nic z toho se nám neposílá. Smazáním hry se smaže i tohle. Jako všechna data aplikací se mohou dostat do
@@ -89,26 +94,62 @@
         &rarr; Soukromí a zabezpečení &rarr; Místní síť.
       </li>
       <li>Hra komunikuje jen se zařízením druhého hráče, a jen dokud spolu hrajete.</li>
+      <li>
+        Zařízení si také sdělí, jaký nátěr a jaké odznaky má každý hráč, aby tanky vypadaly na obou obrazovkách
+        stejně.
+      </li>
     </ul>
 
-    <h2><span class="num">04</span>Sdílení souborů úrovní a kampaní</h2>
+    <h2><span class="num">04</span>Sdílení úrovní, kampaní a výsledků</h2>
     <p>
       Úrovně a kampaně, které sdílíte, se ukládají jako soubory <code>.cotstage</code> a <code>.cotcampaign</code>
       (JSON) a předávají se systémové nabídce Sdílet nebo aplikaci Soubory. Dostanou se jen tam, kam je sami
       pošlete, a nikdy k nám. Importované soubory se čtou ve vašem zařízení.
     </p>
-
-    <h2><span class="num">05</span>Volitelný nákup</h2>
     <p>
-      Cheat mód se kupuje přes Apple App Store nebo Google Play, které celou platbu vyřizují. Vaše platební
-      údaje, Apple ID, účet Google ani jiné osobní údaje nikdy nevidíme. Hra se obchodu jen ptá, zda byl cheat
-      mód zakoupen, aby ho mohla odemknout a obnovit na vašich dalších zařízeních. Apple a Google tyto údaje
-      zpracovávají podle vlastních zásad:
+      Úroveň lze sdílet i odkazem. Celá úroveň je zapsaná přímo v odkazu (v části za znakem #), takže se nic
+      nikam nenahrává: stránka <code>lexpenz.github.io/firefall_city/play/</code>, kterou odkaz otevře, ho
+      přečte ve vašem prohlížeči, nakreslí mapu a předá úroveň hře, a tato část odkazu se webovému serveru
+      neposílá.
+    </p>
+    <p>
+      Po dokončené úrovni můžete sdílet kartu s výsledkem: obrázek s mapou, vašimi medailemi, časem a počtem
+      dní v řadě, spolu s takovým odkazem. Dostane se jen tam, kam ji sami pošlete.
+    </p>
+
+    <h2 id="purchases"><span class="num">05</span>Volitelné nákupy</h2>
+    <p>
+      Velitelská edice (s cheat módem), balíček nátěrů pro tank a medaile za podporu se kupují přes Apple App Store
+      nebo Google Play, které celou platbu vyřizují. Vaše platební údaje, Apple ID, účet Google ani jiné osobní
+      údaje nikdy nevidíme. Hra se obchodu jen ptá, co bylo zakoupeno, aby to mohla odemknout a obnovit na
+      vašich dalších zařízeních. Apple a Google tyto údaje zpracovávají podle vlastních zásad:
       <a href="https://www.apple.com/cz/legal/privacy/">Zásady ochrany osobních údajů Apple</a>,
       <a href="https://policies.google.com/privacy?hl=cs">Zásady ochrany soukromí Google</a>.
     </p>
+    <p>
+      <strong>Na Androidu</strong> probíhají nákupy přes platební knihovnu Googlu, která je součástí hry. Když hra
+      u Google Play zjišťuje, co jste koupili, posílá knihovna společnosti Google také technické údaje: model
+      zařízení, verzi Androidu, zemi, jazyk, časové pásmo a síť (Wi-Fi nebo mobilního operátora), verzi hry a
+      případné chyby při spojení s platební službou. Google je zpracovává podle svých zásad ochrany soukromí; my z
+      toho nedostáváme nic.
+    </p>
 
-    <h2><span class="num">06</span>Reklamy, analytika a sledování</h2>
+    <h2><span class="num">06</span>Game Center</h2>
+    <p>
+      Game Center je služba Applu a hra ji používá, jen když ji zapnete: v nastavení hry, nebo otevřením
+      žebříčků z titulní obrazovky. Po instalaci je vypnutá. Dokud je zapnutá, hra se přihlásí účtem Game
+      Center vašeho zařízení a do žebříčků Applu posílá
+      čtyři čísla: vaši nejdelší řadu dní, počet získaných medailí, součet bodů kampaně a nejlepší výsledek
+      náhodné hry. Apple je ukazuje ostatním hráčům pod vaší přezdívkou v Game Center a zpracovává je podle
+      <a href="https://www.apple.com/cz/legal/privacy/">Zásad ochrany osobních údajů Apple</a>. My z toho
+      nedostáváme nic.
+    </p>
+    <p>
+      Odesílání zastavíte vypnutím Game Center v nastavení hry. Svůj profil v Game Center a již odeslané
+      výsledky spravujete v Nastavení zařízení &rarr; Game Center.
+    </p>
+
+    <h2><span class="num">07</span>Reklamy, analytika a sledování</h2>
     <p>
       Nejsou žádné. Hra nezobrazuje reklamy, neměří, jak hrajete, a nesleduje vás napříč aplikacemi ani weby.
     </p>
@@ -118,28 +159,32 @@
       jen k opravě chyb.
     </p>
 
-    <h2><span class="num">07</span>Když nám napíšete</h2>
+    <h2><span class="num">08</span>Když nám napíšete</h2>
     <p>
       Když nám napíšete e-mail, dostaneme vaši e-mailovou adresu a to, co napíšete. Použijeme je jen k odpovědi,
       s nikým je nesdílíme a konverzaci smažeme, jakmile už není potřeba k tomu, abychom vám pomohli.
     </p>
 
-    <h2><span class="num">08</span>Tento web</h2>
+    <h2><span class="num">09</span>Tento web</h2>
     <p>
-      Tento web nepoužívá cookies, analytiku, sledovací nástroje ani externí skripty. Běží na GitHub Pages a
+      Tento web nepoužívá cookies, analytiku, sledovací nástroje ani externí skripty. Jeho stránka
+      <code>play/</code> spouští ve vašem prohlížeči malý vlastní skript, který přečte odkaz na úroveň;
+      nenačítá nic odjinud a nikam nic neposílá. Web běží na GitHub Pages a
       GitHub může z bezpečnostních důvodů zaznamenávat IP adresy návštěvníků, jak popisuje
       <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">Prohlášení
       GitHubu o ochraně soukromí</a>.
     </p>
 
-    <h2><span class="num">09</span>Děti</h2>
+    <h2><span class="num">10</span>Děti</h2>
     <p>
-      Hra nesbírá osobní údaje od nikoho, ani od dětí.
+      Nesbíráme osobní údaje od nikoho, ani od dětí.
     </p>
 
-    <h2><span class="num">10</span>Vaše práva a volby</h2>
+    <h2><span class="num">11</span>Vaše práva a volby</h2>
     <ul>
       <li>Přístup k místní síti můžete kdykoli zapnout nebo vypnout v nastavení zařízení.</li>
+      <li>Game Center můžete kdykoli zapnout nebo vypnout v nastavení hry.</li>
+      <li>Denní připomínku můžete kdykoli zapnout nebo vypnout v nastavení hry.</li>
       <li>Smazáním hry odstraníte vše, co hra uložila.</li>
       <li>
         Protože z hry nemáme žádná data, nemáme o vás co zpřístupnit, opravit, exportovat ani smazat. Podle
@@ -149,13 +194,13 @@
       <li>Osobní údaje neprodáváme ani nesdílíme ve smyslu, jak tyto pojmy definuje CCPA.</li>
     </ul>
 
-    <h2><span class="num">11</span>Změny těchto zásad</h2>
+    <h2><span class="num">12</span>Změny těchto zásad</h2>
     <p>
       Pokud hra začne s informacemi nakládat jinak, aktualizujeme tyto zásady a datum nahoře ještě před vydáním
       takové verze hry.
     </p>
 
-    <h2><span class="num">12</span>Kontakt</h2>
+    <h2><span class="num">13</span>Kontakt</h2>
     <p>
       Alexej Penzencev · dotazy k ochraně soukromí:
       <a href="mailto:apps@lexpenz.com?subject=Firefall%20City%20privacy">apps@lexpenz.com</a>.

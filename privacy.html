@@ -39,14 +39,17 @@
   <main id="main" class="wrap doc doc-page">
     <p class="label">tank battle: firefall city</p>
     <h1 class="chunky">Privacy policy</h1>
-    <p class="updated">last updated · October 31, 2026</p>
+    <p class="updated">last updated · December 18, 2026</p>
 
     <div class="callout">
       <p class="label">the short version</p>
       <p>
-        Tank Battle: Firefall City has no ads, no analytics, no accounts and no tracking. Your progress and
-        settings stay on your device. Two-player games talk only to the other device on your local network.
-        We, the developer, collect no data at all.
+        Tank Battle: Firefall City has no ads, no analytics, no accounts of its own and no tracking. Your
+        progress and settings stay on your device. Two-player games talk only to the other device on your local
+        network. Game Center, Apple's service, is used only if you switch it on: in the game's settings, or by
+        opening the leaderboards from its title screen.
+        We, the developer, receive no data at all. On Android, Google's billing library
+        sends Google technical data about the device (section <a href="#purchases">05</a>).
       </p>
     </div>
 
@@ -59,17 +62,20 @@
 
     <h2><span class="num">01</span>What we collect</h2>
     <p>
-      Nothing. The game has no account or sign-in, no server of its own, and no advertising, analytics or
-      tracking code. It contains no third-party SDKs that collect data. We don't sell, share or even receive
-      information about you or how you play.
+      Nothing. The game has no account or sign-in of its own, no server of its own, and no advertising, analytics or
+      tracking code. We don't sell, share or even receive information about you or how you play. The Android version
+      includes Google's billing library, which sends Google some technical data about your device: section
+      <a href="#purchases">05</a> says what.
     </p>
 
     <h2><span class="num">02</span>What is stored on your device</h2>
     <p>The game keeps a few things in its own storage on your device, and only there:</p>
     <ul>
-      <li><strong>Progress:</strong> which stages you have unlocked, and your scores.</li>
+      <li><strong>Progress:</strong> which stages you have unlocked, your scores and medals, and your day streak.</li>
+      <li><strong>Purchases and paints:</strong> what the store says you have bought, and the paint your tank wears.</li>
       <li><strong>Settings:</strong> such as the language and whether cheat mode is switched on.</li>
       <li><strong>Your stages and campaigns:</strong> the ones you build or import.</li>
+      <li><strong>Daily reminder:</strong> off unless you switch it on. Your device then schedules the reminders itself; no push service is involved, and nothing about them is sent anywhere.</li>
     </ul>
     <p>
       None of it is sent to us. Deleting the game deletes it. Like all app data, it may be included in your
@@ -90,26 +96,63 @@
         Settings) &rarr; Privacy &amp; Security &rarr; Local Network.
       </li>
       <li>The game talks only to the other player's device, and only while you are playing together.</li>
+      <li>
+        The two devices also tell each other which paint and emblems each player has, so both screens show the
+        same tanks.
+      </li>
     </ul>
 
-    <h2><span class="num">04</span>Sharing stage and campaign files</h2>
+    <h2><span class="num">04</span>Sharing stages, campaigns and results</h2>
     <p>
       Stages and campaigns you share are saved as <code>.cotstage</code> and <code>.cotcampaign</code> files
       (JSON) and handed to the system share sheet or to Files. They go only where you choose to send them, and
       never to us. Files you import are read on your device.
     </p>
-
-    <h2><span class="num">05</span>The optional purchase</h2>
     <p>
-      Cheat mode is bought through the Apple App Store or Google Play, which handle the payment entirely. We
-      never see your payment details, your Apple ID or Google account, or any other personal data. The game
-      only asks the store whether cheat mode has been bought, so it can unlock it and restore it on your other
-      devices. Apple and Google process this under their own policies:
+      A stage can also be shared as a link. The whole stage is written into the link itself (the part after the
+      # sign), so nothing is uploaded anywhere: the page the link opens,
+      <code>lexpenz.github.io/firefall_city/play/</code>, reads it in your browser, draws the map and hands the
+      stage to the game, and that part of a link is not sent to a web server.
+    </p>
+    <p>
+      After clearing a stage you can share a result card: a picture with the map, your medals, your time and
+      your day streak, together with such a link. It goes only where you send it.
+    </p>
+
+    <h2 id="purchases"><span class="num">05</span>Optional purchases</h2>
+    <p>
+      Commander Edition (with cheat mode), the paint pack for your tank and the supporter medals are bought through the
+      Apple App Store or Google Play, which handle the payment entirely. We never see your payment details, your
+      Apple ID or Google account, or any other personal data. The game only asks the store what has been bought,
+      so it can unlock it and restore it on your other devices. Apple and Google process this under their own
+      policies:
       <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>,
       <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
     </p>
+    <p>
+      <strong>On Android</strong>, purchases go through Google's billing library, which is part of the game. While the
+      game checks with Google Play what you have bought, the library also reports technical data to Google: your
+      device's model, its Android version, country, language, time zone and network (Wi-Fi or your mobile operator),
+      the game's version, and any error in reaching the billing service. Google handles this under its privacy
+      policy; we receive none of it.
+    </p>
 
-    <h2><span class="num">06</span>Ads, analytics and tracking</h2>
+    <h2><span class="num">06</span>Game Center</h2>
+    <p>
+      Game Center is Apple's service, and the game uses it only if you switch it on: in the game's settings,
+      or by opening the leaderboards from the title screen. It is off when you install the game. While it is
+      on, the game signs in with your device's Game Center
+      account and sends four numbers to Apple's leaderboards: your longest day streak, the medals you have
+      earned, your campaign total and your best random-run score. Apple shows them to other players under your
+      Game Center nickname and handles them under the
+      <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>. We receive none of it.
+    </p>
+    <p>
+      Switch Game Center off in the game's settings to stop sending. Your Game Center profile and the scores
+      already sent are managed in your device's Settings &rarr; Game Center.
+    </p>
+
+    <h2><span class="num">07</span>Ads, analytics and tracking</h2>
     <p>
       There are none. The game shows no ads, doesn't measure how you play and doesn't track you across apps or
       websites.
@@ -120,28 +163,32 @@
       we use them only to fix problems.
     </p>
 
-    <h2><span class="num">07</span>When you contact us</h2>
+    <h2><span class="num">08</span>When you contact us</h2>
     <p>
       If you email us, we receive your email address and what you write. We use it only to answer you, don't
       share it with anyone, and delete the conversation when it is no longer needed to help you.
     </p>
 
-    <h2><span class="num">08</span>This website</h2>
+    <h2><span class="num">09</span>This website</h2>
     <p>
-      This website uses no cookies, analytics, trackers or external scripts. It is hosted on GitHub Pages, and
+      This website uses no cookies, analytics, trackers or external scripts. Its <code>play/</code> page runs a
+      small script of its own in your browser to read a stage link; it loads nothing from elsewhere and sends
+      nothing anywhere. The site is hosted on GitHub Pages, and
       GitHub may log visitors' IP addresses for security, as described in the
       <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub
       Privacy Statement</a>.
     </p>
 
-    <h2><span class="num">09</span>Children</h2>
+    <h2><span class="num">10</span>Children</h2>
     <p>
-      The game collects no personal information from anyone, children included.
+      We collect no personal information from anyone, children included.
     </p>
 
-    <h2><span class="num">10</span>Your rights and choices</h2>
+    <h2><span class="num">11</span>Your rights and choices</h2>
     <ul>
       <li>You can turn Local Network access on or off at any time in your device's settings.</li>
+      <li>You can switch Game Center on or off at any time in the game's settings.</li>
+      <li>You can switch the daily reminder on or off at any time in the game's settings.</li>
       <li>Deleting the game removes everything it has stored.</li>
       <li>
         Because we hold no data from the game, there is nothing for us to access, correct, export or delete
@@ -151,13 +198,13 @@
       <li>We don't sell or share personal information, as those terms are defined by the CCPA.</li>
     </ul>
 
-    <h2><span class="num">11</span>Changes to this policy</h2>
+    <h2><span class="num">12</span>Changes to this policy</h2>
     <p>
       If the game starts handling information differently, we will update this policy and the date at the top
       before that version of the game is released.
     </p>
 
-    <h2><span class="num">12</span>Contact</h2>
+    <h2><span class="num">13</span>Contact</h2>
     <p>
       Alexej Penzencev · questions about privacy:
       <a href="mailto:apps@lexpenz.com?subject=Firefall%20City%20privacy">apps@lexpenz.com</a>.

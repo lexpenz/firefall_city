@@ -290,7 +290,8 @@ img { display: block; max-width: 100%; height: auto; }
 .tagline { font: 16px/1.5 var(--pixel); text-transform: uppercase; color: var(--gold); margin: 28px 0 22px; }
 .lede { font-size: 1.12rem; color: var(--text2); max-width: 36em; margin: 0 auto 36px; text-shadow: 0 1px 3px #000, 0 0 12px #000; }
 .hero .menu { margin-bottom: 36px; }
-.hero .chip { display: table; margin: 0 auto; }
+.hero .get { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; }
+.hero .get .chip { display: inline-flex; align-items: center; min-height: 52px; }
 .facts {
   display: flex;
   flex-wrap: wrap;

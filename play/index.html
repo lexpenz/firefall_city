@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A stage for you · Tank Battle: Firefall City</title>
+  <meta name="description" content="Somebody sent you a stage of Tank Battle: Firefall City. Open it in the game." />
+  <meta name="theme-color" content="#000000" />
+  <meta name="robots" content="noindex" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="A stage for you · Tank Battle: Firefall City" />
+  <meta property="og:description" content="Open it in the game and hold the base." />
+  <meta property="og:image" content="https://lexpenz.github.io/firefall_city/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="../assets/app-icon.svg" />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="preload" href="../assets/fonts/PressStart2P-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .play { display: grid; grid-template-columns: minmax(0, 432px) minmax(0, 1fr); gap: 32px; align-items: start; margin-top: 28px; }
+    .play canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; background: #050508; }
+    .play .map { padding: 8px; }
+    .play h1 { font-size: 32px; margin: 0 0 18px; overflow-wrap: anywhere; }
+    .play .about { color: var(--text2); max-width: 34em; margin: 0 0 24px; }
+    .play .cta { display: flex; flex-wrap: wrap; gap: 14px; margin: 28px 0 14px; }
+    .play .hint { color: var(--muted); font-size: 13px; line-height: 1.7; max-width: 34em; margin: 0; }
+    .play .big { font: 24px/1.4 var(--pixel); color: var(--gold); margin: 0 0 18px; }
+    @media (max-width: 860px) { .play { grid-template-columns: 1fr; } .play h1 { font-size: 24px; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../assets/app-icon.svg" alt="" width="34" height="34" /><span><span class="tb">Tank Battle: </span><em>Firefall City</em></span></a>
+      <nav class="nav" aria-label="Site">
+        <a href="../support.html">support</a>
+        <a href="../privacy.html">privacy</a>
+        <a href="../terms.html">terms</a>
+      </nav>
+    </div>
+  </header>
+  <div class="brickband" aria-hidden="true"></div>
+
+  <main id="main">
+    <section class="section">
+      <div class="wrap">
+        <p class="label" id="kind">A stage for you</p>
+        <div class="play">
+          <div class="panel map" id="mapbox" hidden><canvas id="map" width="416" height="416" role="img" aria-label="The stage's map"></canvas></div>
+          <div>
+            <h1 class="chunky" id="name">Firefall City</h1>
+            <p class="big" id="big" hidden></p>
+            <p class="about" id="about">This link opens a stage in the game.</p>
+            <dl class="kv" id="tanks" hidden></dl>
+            <div class="cta">
+              <a class="btn btn-primary" id="open" href="firefallcity://play">Open in the game</a>
+              <a class="btn" id="store" href="https://apps.apple.com/app/id6829179941">Get the game</a>
+            </div>
+            <p class="hint" id="hint">This page sends nothing anywhere.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="brickband" aria-hidden="true"></div>
+    <div class="wrap">
+      <nav class="links" aria-label="Footer">
+        <a href="../support.html">support</a>
+        <a href="../privacy.html">privacy policy</a>
+        <a href="../terms.html">terms of use</a>
+        <a href="mailto:apps@lexpenz.com">apps@lexpenz.com</a>
+      </nav>
+      <p>&copy; 2026 Alexej Penzencev · Tank Battle: Firefall City</p>
+    </div>
+  </footer>
+
+  <script>
+    // Reads the link's own fragment (it never reaches a server), draws the map it holds
+    // and points the button at the game. Three kinds of link, as the game makes them
+    // (TankApp.StageLink): #s1.<stage in base64url>, #d=<yyyymmdd>, #r=<seed>.
+    (function () {
+      var T = {
+        en: {
+          stage: "A stage for you", day: "A day's stage", run: "A random run", none: "Firefall City",
+          untitled: "Untitled stage", seed: "SEED ",
+          aboutStage: "Somebody sent you this stage. Open it in the game and it joins MY STAGES, ready to play.",
+          aboutDay: "The stage every player gets on this day. Open the game and it starts.",
+          aboutRun: "A run of generated stages. The seed gives everybody the same maps, one after another.",
+          aboutNone: "This link holds no stage. Ask for it again, or just open the game.",
+          bad: "This link is damaged: part of it is missing. Ask for it again.",
+          basic: "basic", fast: "fast", power: "power", armor: "armored",
+          open: "Open in the game", store: "Get the game",
+          hint: "The stage travels inside the link itself. This page sends nothing anywhere.",
+          hintPlain: "This page sends nothing anywhere."
+        },
+        cs: {
+          stage: "Úroveň pro tebe", day: "Úroveň dne", run: "Náhodná hra", none: "Firefall City",
+          untitled: "Úroveň bez názvu", seed: "SEED ",
+          aboutStage: "Někdo ti poslal tuhle úroveň. Otevři ji ve hře a přibude do MOJE ÚROVNĚ, připravená ke hře.",
+          aboutDay: "Úroveň, kterou v tento den dostane každý hráč. Otevři hru a spustí se.",
+          aboutRun: "Série generovaných úrovní. Se stejným seedem dostane každý stejné mapy, jednu po druhé.",
+          aboutNone: "V tomhle odkazu žádná úroveň není. Požádej o něj znovu, nebo prostě otevři hru.",
+          bad: "Odkaz je poškozený, část chybí. Požádej o něj znovu.",
+          basic: "základní", fast: "rychlé", power: "silné", armor: "obrněné",
+          open: "Otevřít ve hře", store: "Získat hru",
+          hint: "Úroveň cestuje přímo v odkazu. Tahle stránka nikam nic neposílá.",
+          hintPlain: "Tahle stránka nikam nic neposílá."
+        },
+        ru: {
+          stage: "Уровень для тебя", day: "Уровень дня", run: "Случайные уровни", none: "Firefall City",
+          untitled: "Уровень без названия", seed: "СИД ",
+          aboutStage: "Кто-то прислал тебе этот уровень. Открой его в игре, и он появится в разделе МОИ УРОВНИ.",
+          aboutDay: "Уровень, который в этот день получает каждый игрок. Открой игру, и он запустится.",
+          aboutRun: "Серия сгенерированных уровней. С одним сидом у всех одинаковые карты, одна за другой.",
+          aboutNone: "В этой ссылке нет уровня. Попроси прислать её ещё раз или просто открой игру.",
+          bad: "Ссылка повреждена: части не хватает. Попроси прислать её ещё раз.",
+          basic: "обычные", fast: "быстрые", power: "мощные", armor: "бронированные",
+          open: "Открыть в игре", store: "Скачать игру",
+          hint: "Уровень передаётся прямо в ссылке. Эта страница никуда ничего не отправляет.",
+          hintPlain: "Эта страница никуда ничего не отправляет."
+        }
+      };
+      var lang = (navigator.language || "en").slice(0, 2).toLowerCase();
+      var t = T[lang] || T.en;
+      document.documentElement.lang = T[lang] ? lang : "en";
+      var $ = function (id) { return document.getElementById(id); };
+      $("open").textContent = t.open;
+      $("store").textContent = t.store;
+      // The App Store has the game for iPhone, iPad and Mac. On an Android device the
+      // button leads to the game's own page instead, in the reader's language.
+      if (/Android/i.test(navigator.userAgent || "")) $("store").href = lang === "ru" || lang === "cs" ? "../" + lang + "/" : "../";
+      $("hint").textContent = t.hintPlain;
+
+      var hash = (location.hash || "").replace(/^#/, "") || (location.search || "").replace(/^\?/, "");
+      var N = 26, TERRAIN = 254, BODY = 259;
+
+      function value(key) {
+        var m = new RegExp("(?:^|[#?&])" + key.replace(".", "\\.") + "([A-Za-z0-9_-]+)").exec("#" + hash);
+        return m ? m[1] : null;
+      }
+
+      function bytesOf(b64url) {
+        var b64 = b64url.replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        var raw = atob(b64), out = new Uint8Array(raw.length);
+        for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+        return out;
+      }
+
+      function bits(bytes, bit, count) {
+        var v = 0;
+        for (var b = 0; b < count; b++)
+          if (bytes[(bit + b) >> 3] >> ((bit + b) & 7) & 1) v |= 1 << b;
+        return v;
+      }
+
+      // The game clears its spawn points and the base and builds the fortress itself.
+      function reserved(cells) {
+        function clear(cx, cy) { for (var y = cy; y < cy + 2; y++) for (var x = cx; x < cx + 2; x++) cells[y * N + x] = 0; }
+        clear(0, 0); clear(12, 0); clear(24, 0); clear(8, 24); clear(16, 24); clear(12, 24);
+        [[11, 23], [12, 23], [13, 23], [14, 23], [11, 24], [14, 24], [11, 25], [14, 25]].forEach(function (c) { cells[c[1] * N + c[0]] = 1; });
+      }
+
+      function draw(cells) {
+        var c = $("map").getContext("2d"), S = 16;
+        c.fillStyle = "#1b1a18"; c.fillRect(0, 0, N * S, N * S);
+        for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
+          var k = cells[y * N + x], px = x * S, py = y * S;
+          if (k === 1) {                                   // brick: two courses, staggered joints
+            c.fillStyle = "#5c2b19"; c.fillRect(px, py, S, S);
+            c.fillStyle = "#c95a2b";
+            c.fillRect(px, py, 7, 7); c.fillRect(px + 8, py, 7, 7);
+            c.fillRect(px + 4, py + 8, 7, 7); c.fillRect(px + 12, py + 8, 4, 7); c.fillRect(px, py + 8, 3, 7);
+          } else if (k === 2) {                            // steel
+            c.fillStyle = "#666b75"; c.fillRect(px, py, S, S);
+            c.fillStyle = "#edf0f7"; c.fillRect(px, py, S, 2); c.fillRect(px, py, 2, S);
+            c.fillStyle = "#c3c7d1"; c.fillRect(px + 4, py + 4, 8, 8);
+          } else if (k === 3) {                            // water
+            c.fillStyle = "#1a428c"; c.fillRect(px, py, S, S);
+            c.fillStyle = "#73a8f2"; c.fillRect(px + 2, py + 4, 6, 2); c.fillRect(px + 9, py + 11, 5, 2);
+          } else if (k === 4) {                            // ice
+            c.fillStyle = "#b8ccdf"; c.fillRect(px, py, S, S);
+            c.fillStyle = "#e9f1f8"; c.fillRect(px + 3, py + 3, 4, 2); c.fillRect(px + 9, py + 10, 4, 2);
+          } else if (k === 5) {                            // trees
+            c.fillStyle = "#1f5a28"; c.fillRect(px, py, S, S);
+            c.fillStyle = "#3f9a45"; c.fillRect(px + 2, py + 2, 5, 5); c.fillRect(px + 9, py + 8, 5, 5);
+          }
+        }
+        c.fillStyle = "#facc40";                           // the eagle
+        c.fillRect(12 * S + 6, 24 * S + 8, 20, 16); c.fillRect(12 * S + 2, 24 * S + 4, 8, 8); c.fillRect(12 * S + 22, 24 * S + 4, 8, 8);
+        c.strokeStyle = "#8cbfff"; c.lineWidth = 2;        // where the enemy enters
+        [0, 12, 24].forEach(function (cx) { c.strokeRect(cx * S + 3, 3, 2 * S - 6, 2 * S - 6); });
+        c.strokeStyle = "#ffd166";                         // where the players start
+        [8, 16].forEach(function (cx) { c.strokeRect(cx * S + 3, 24 * S + 3, 2 * S - 6, 2 * S - 6); });
+        $("mapbox").hidden = false;
+      }
+
+      function show(kind, name, about) {
+        $("kind").textContent = kind;
+        $("name").textContent = name;
+        $("about").textContent = about;
+        document.title = name + " · Tank Battle: Firefall City";
+      }
+
+      var stage = value("s1."), day = value("d="), seed = value("r=");
+      // The game takes the same text after its own scheme.
+      if (stage || day || seed) $("open").href = "firefallcity://play?" + hash;
+
+      if (stage) {
+        var bytes;
+        try { bytes = bytesOf(stage); } catch (e) { bytes = null; }
+        if (!bytes || bytes.length < BODY) { show(t.stage, t.none, t.bad); return; }
+        var cells = new Uint8Array(N * N), i;
+        for (i = 0; i < N * N; i++) cells[i] = Math.min(5, bits(bytes, i * 3, 3));
+        reserved(cells);
+        var counts = [0, 0, 0, 0];
+        for (i = 0; i < 20; i++) counts[bits(bytes, TERRAIN * 8 + i * 2, 2)]++;
+        var name = "";
+        try { name = new TextDecoder("utf-8").decode(bytes.subarray(BODY)).trim(); } catch (e) { name = ""; }
+        show(t.stage, name || t.untitled, t.aboutStage);
+        $("hint").textContent = t.hint;
+        draw(cells);
+        var dl = $("tanks");
+        [t.basic, t.fast, t.power, t.armor].forEach(function (label, k) {
+          if (!counts[k]) return;
+          var dt = document.createElement("dt"), dd = document.createElement("dd");
+          dt.textContent = label; dd.textContent = "× " + counts[k]; dd.className = "none";
+          dl.appendChild(dt); dl.appendChild(dd);
+        });
+        dl.hidden = false;
+      } else if (day && /^\d{8}$/.test(day)) {
+        show(t.day, day.slice(0, 4) + "-" + day.slice(4, 6) + "-" + day.slice(6, 8), t.aboutDay);
+      } else if (seed) {
+        show(t.run, t.seed + seed.toUpperCase(), t.aboutRun);
+      } else {
+        show(t.stage, t.none, t.aboutNone);
+      }
+    })();
+    // Another link pasted into the same tab: read it afresh.
+    window.addEventListener("hashchange", function () { location.reload(); });
+  </script>
+</body>
+</html>

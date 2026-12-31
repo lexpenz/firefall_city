@@ -82,46 +82,81 @@
 
   <script>
     // Reads the link's own fragment (it never reaches a server), draws the map it holds
-    // and points the button at the game. Three kinds of link, as the game makes them
-    // (TankApp.StageLink): #s1.<stage in base64url>, #d=<yyyymmdd>, #r=<seed>.
+    // and points the button at the game. Six kinds of link, as the game makes them
+    // (TankApp.StageLink): #s1.<stage in base64url>, #s2.<the same of a stage for the modern
+    // battles>, #d=<yyyymmdd>, #r=<seed>, #x=<seed> of an expedition, and #c1.<challenge>: a battle and
+    // what there is to beat in it, with &s1. or &s2. behind it where the stage comes along.
     (function () {
       var T = {
         en: {
-          stage: "A stage for you", day: "A day's stage", run: "A random run", none: "Firefall City",
+          stage: "A stage for you", day: "A day's stage", run: "A random run", expedition: "An expedition", none: "Firefall City",
           untitled: "Untitled stage", seed: "SEED ",
           aboutStage: "Somebody sent you this stage. Open it in the game and it joins MY STAGES, ready to play.",
           aboutDay: "The stage every player gets on this day. Open the game and it starts.",
           aboutRun: "A run of generated stages. The seed gives everybody the same maps, one after another.",
+          aboutExpedition: "A run of MODERN battles that ends with the first defeat. The seed gives everybody the same battles and, for the same choices, the same modules. It needs the latest version of the game.",
           aboutNone: "This link holds no stage. Ask for it again, or just open the game.",
           bad: "This link is damaged: part of it is missing. Ask for it again.",
           basic: "basic", fast: "fast", power: "power", armor: "armored",
+          aboutModern: "Somebody sent you this stage. It is one for the MODERN battles and needs the latest version of the game: open it there and it joins MY STAGES, ready to play.",
+          vehicles: ["light tank", "armored car", "tank hunter", "heavy tank", "medium tank", "artillery", "flame tank", "breacher", "scavenger", "rocket truck", "command car", "minelayer", "skimmer", "drone", "fortress tank"],
+          placed: "already on the field", crates: "crate", mines: "mine", outposts: "outpost",
           open: "Open in the game", store: "Get the game",
+          challenge: "A challenge", challengeModern: "A challenge · modern battle", toBeat: "To beat", stageN: "Stage ", raid: "Daily raid", leg: "leg ",
+          districts: ["Outskirts", "Docks", "Refinery", "Rail yard", "Frozen harbor", "Citadel", "Quarry", "Delta", "Last line"],
+          aboutChallenge: "Somebody has won this battle and sent you their result. Open the game and beat it: more points, or as many in less time.",
+          aboutChallengeRun: "Somebody has been on this expedition and sent you how far they came. Open the game and beat it: more battles won, or as many with a higher score. The seed gives you the same battles.",
+          aboutChallengeStage: "The stage comes along in the link and joins MY STAGES.",
+          needsLatest: "It needs the latest version of the game.",
+          newer: "This link was made by a newer version of the game. Update the game and open it again.",
           hint: "The stage travels inside the link itself. This page sends nothing anywhere.",
           hintPlain: "This page sends nothing anywhere."
         },
         cs: {
-          stage: "Úroveň pro tebe", day: "Úroveň dne", run: "Náhodná hra", none: "Firefall City",
+          stage: "Úroveň pro tebe", day: "Úroveň dne", run: "Náhodná hra", expedition: "Expedice", none: "Firefall City",
           untitled: "Úroveň bez názvu", seed: "SEED ",
           aboutStage: "Někdo ti poslal tuhle úroveň. Otevři ji ve hře a přibude do MOJE ÚROVNĚ, připravená ke hře.",
           aboutDay: "Úroveň, kterou v tento den dostane každý hráč. Otevři hru a spustí se.",
           aboutRun: "Série generovaných úrovní. Se stejným seedem dostane každý stejné mapy, jednu po druhé.",
+          aboutExpedition: "Série MODERNÍCH bitev, která končí první porážkou. Se stejným seedem dostane každý stejné bitvy a za stejné volby i stejné moduly. Potřebuje nejnovější verzi hry.",
           aboutNone: "V tomhle odkazu žádná úroveň není. Požádej o něj znovu, nebo prostě otevři hru.",
           bad: "Odkaz je poškozený, část chybí. Požádej o něj znovu.",
           basic: "základní", fast: "rychlé", power: "silné", armor: "obrněné",
+          aboutModern: "Někdo ti poslal tuhle úroveň. Je pro MODERNÍ bitvy a potřebuje nejnovější verzi hry: otevři ji v ní a přibude do MOJE ÚROVNĚ, připravená ke hře.",
+          vehicles: ["lehký tank", "obrněný vůz", "stíhač tanků", "těžký tank", "střední tank", "dělostřelectvo", "plamenometný tank", "bourací tank", "sběrač", "raketový vůz", "velitelský vůz", "kladeč min", "vznášedlo", "dron", "tank-pevnost"],
+          placed: "už na poli", crates: "bedna", mines: "mina", outposts: "stanoviště",
           open: "Otevřít ve hře", store: "Získat hru",
+          challenge: "Výzva", challengeModern: "Výzva · moderní bitva", toBeat: "K překonání", stageN: "Úroveň ", raid: "Denní nájezd", leg: "etapa ",
+          districts: ["Předměstí", "Doky", "Rafinerie", "Kolejiště", "Zamrzlý přístav", "Citadela", "Kamenolom", "Delta", "Poslední linie"],
+          aboutChallenge: "Někdo vyhrál tuhle bitvu a poslal ti svůj výsledek. Otevři hru a překonej ho: víc bodů, nebo stejně bodů za kratší čas.",
+          aboutChallengeRun: "Někdo byl na téhle expedici a poslal ti, kam až došel. Otevři hru a překonej ho: víc vyhraných bitev, nebo stejně bitev s vyšším skóre. Se stejným seedem dostaneš stejné bitvy.",
+          aboutChallengeStage: "Úroveň je přímo v odkazu a přibude do MOJE ÚROVNĚ.",
+          needsLatest: "Potřebuje nejnovější verzi hry.",
+          newer: "Tenhle odkaz vytvořila novější verze hry. Aktualizuj hru a otevři ho znovu.",
           hint: "Úroveň cestuje přímo v odkazu. Tahle stránka nikam nic neposílá.",
           hintPlain: "Tahle stránka nikam nic neposílá."
         },
         ru: {
-          stage: "Уровень для тебя", day: "Уровень дня", run: "Случайные уровни", none: "Firefall City",
+          stage: "Уровень для тебя", day: "Уровень дня", run: "Случайные уровни", expedition: "Экспедиция", none: "Firefall City",
           untitled: "Уровень без названия", seed: "СИД ",
           aboutStage: "Кто-то прислал тебе этот уровень. Открой его в игре, и он появится в разделе МОИ УРОВНИ.",
           aboutDay: "Уровень, который в этот день получает каждый игрок. Открой игру, и он запустится.",
           aboutRun: "Серия сгенерированных уровней. С одним сидом у всех одинаковые карты, одна за другой.",
+          aboutExpedition: "Серия СОВРЕМЕННЫХ боёв, которая кончается первым поражением. С одним сидом у всех одинаковые бои, а при одинаковом выборе и одинаковые модули. Нужна последняя версия игры.",
           aboutNone: "В этой ссылке нет уровня. Попроси прислать её ещё раз или просто открой игру.",
           bad: "Ссылка повреждена: части не хватает. Попроси прислать её ещё раз.",
           basic: "обычные", fast: "быстрые", power: "мощные", armor: "бронированные",
+          aboutModern: "Кто-то прислал тебе этот уровень. Он для СОВРЕМЕННЫХ боёв, и ему нужна последняя версия игры: открой его в ней, и он появится в разделе МОИ УРОВНИ.",
+          vehicles: ["лёгкий танк", "броневик", "истребитель танков", "тяжёлый танк", "средний танк", "артиллерия", "огнемётный танк", "штурмовой танк", "сборщик", "ракетный грузовик", "командирская машина", "минный заградитель", "аэроглиссер", "дрон", "танк-крепость"],
+          placed: "уже на поле", crates: "ящик", mines: "мина", outposts: "аванпост",
           open: "Открыть в игре", store: "Скачать игру",
+          challenge: "Вызов", challengeModern: "Вызов · современный бой", toBeat: "Побей", stageN: "Уровень ", raid: "Рейд дня", leg: "этап ",
+          districts: ["Окраина", "Доки", "Нефтезавод", "Сортировочная", "Ледяная гавань", "Цитадель", "Карьер", "Дельта", "Последний рубеж"],
+          aboutChallenge: "Кто-то выиграл этот бой и прислал тебе свой результат. Открой игру и побей его: больше очков или столько же за меньшее время.",
+          aboutChallengeRun: "Кто-то был в этой экспедиции и прислал тебе, как далеко он дошёл. Открой игру и побей его: больше выигранных боёв или столько же с большим счётом. С этим сидом у тебя будут те же бои.",
+          aboutChallengeStage: "Уровень передаётся в самой ссылке и появится в разделе МОИ УРОВНИ.",
+          needsLatest: "Нужна последняя версия игры.",
+          newer: "Эта ссылка сделана в более новой версии игры. Обнови игру и открой её ещё раз.",
           hint: "Уровень передаётся прямо в ссылке. Эта страница никуда ничего не отправляет.",
           hintPlain: "Эта страница никуда ничего не отправляет."
         }
@@ -132,13 +167,18 @@
       var $ = function (id) { return document.getElementById(id); };
       $("open").textContent = t.open;
       $("store").textContent = t.store;
-      // The App Store has the game for iPhone, iPad and Mac. On an Android device the
-      // button leads to the game's own page instead, in the reader's language.
-      if (/Android/i.test(navigator.userAgent || "")) $("store").href = lang === "ru" || lang === "cs" ? "../" + lang + "/" : "../";
+      // The App Store has the game for iPhone, iPad and Mac, Google Play for Android.
+      if (/Android/i.test(navigator.userAgent || "")) $("store").href = "https://play.google.com/store/apps/details?id=com.lexpenz.tanks";
       $("hint").textContent = t.hintPlain;
 
       var hash = (location.hash || "").replace(/^#/, "") || (location.search || "").replace(/^\?/, "");
       var N = 26, TERRAIN = 254, BODY = 259;
+      // A stage for the modern battles: a flag byte, the cells and twenty vehicles, 5 bits each;
+      // then how many objects there are, 5 bytes each, and how many clocks, 8 bytes each.
+      var CELLS2 = 8, QUEUE2 = 8 + 423 * 8, OBJECTS2 = 437, CRATE = 1, MINE = 2, VEHICLE = 3, OUTPOST = 4;
+      var RAILS = 18;                                      // the last kind of ground there is
+      var BUNKER = 14, GUNBOAT = 16, DRONE = 17, FORTRESS = 18;
+      var QUEUED = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, DRONE, FORTRESS]; // by the names above; a bunker and a gunboat never come with the queue
 
       function value(key) {
         var m = new RegExp("(?:^|[#?&])" + key.replace(".", "\\.") + "([A-Za-z0-9_-]+)").exec("#" + hash);
@@ -160,38 +200,94 @@
         return v;
       }
 
-      // The game clears its spawn points and the base and builds the fortress itself.
-      function reserved(cells) {
-        function clear(cx, cy) { for (var y = cy; y < cy + 2; y++) for (var x = cx; x < cx + 2; x++) cells[y * N + x] = 0; }
-        clear(0, 0); clear(12, 0); clear(24, 0); clear(8, 24); clear(16, 24); clear(12, 24);
+      // The game clears its spawn points and the base and builds the fortress itself. The enemy's
+      // are twice as wide where the fortress tank comes.
+      function reserved(cells, wide) {
+        function clear(cx, cy, size) { for (var y = cy; y < cy + size; y++) for (var x = cx; x < cx + size; x++) cells[y * N + x] = 0; }
+        clear(0, 0, wide ? 4 : 2); clear(12, 0, wide ? 4 : 2); clear(wide ? 22 : 24, 0, wide ? 4 : 2); clear(8, 24, 2); clear(16, 24, 2); clear(12, 24, 2);
         [[11, 23], [12, 23], [13, 23], [14, 23], [11, 24], [14, 24], [11, 25], [14, 25]].forEach(function (c) { cells[c[1] * N + c[0]] = 1; });
       }
 
-      function draw(cells) {
+      // One cell of ground. The numbers are the game's; from 6 up they are the modern battles' own.
+      // `upright`: rails that run up and down.
+      function tile(c, k, px, py, S, upright) {
+        function box(color, x, y, w, h) { c.fillStyle = color; c.fillRect(px + x, py + y, w, h); }
+        if (k === 1) {                                     // brick: two courses, staggered joints
+          box("#5c2b19", 0, 0, S, S);
+          box("#c95a2b", 0, 0, 7, 7); box("#c95a2b", 8, 0, 7, 7);
+          box("#c95a2b", 4, 8, 7, 7); box("#c95a2b", 12, 8, 4, 7); box("#c95a2b", 0, 8, 3, 7);
+        } else if (k === 2) {                              // steel
+          box("#666b75", 0, 0, S, S);
+          box("#edf0f7", 0, 0, S, 2); box("#edf0f7", 0, 0, 2, S);
+          box("#c3c7d1", 4, 4, 8, 8);
+        } else if (k === 3) {                              // water
+          box("#1a428c", 0, 0, S, S);
+          box("#73a8f2", 2, 4, 6, 2); box("#73a8f2", 9, 11, 5, 2);
+        } else if (k === 4) {                              // ice
+          box("#b8ccdf", 0, 0, S, S);
+          box("#e9f1f8", 3, 3, 4, 2); box("#e9f1f8", 9, 10, 4, 2);
+        } else if (k === 5) {                              // trees
+          box("#1f5a28", 0, 0, S, S);
+          box("#3f9a45", 2, 2, 5, 5); box("#3f9a45", 9, 8, 5, 5);
+        } else if (k === 6) {                              // road
+          box("#55534f", 0, 0, S, S);
+          box("#605e59", 3, 5, 2, 1); box("#605e59", 11, 2, 2, 1); box("#4b4945", 8, 11, 2, 1);
+        } else if (k === 7) {                              // mud, with a puddle
+          box("#5c4129", 0, 0, S, S);
+          box("#38271a", 1, 3, 5, 3); box("#38271a", 9, 1, 4, 2); box("#38271a", 3, 11, 4, 3); box("#7a8794", 9, 8, 5, 3);
+        } else if (k === 8) {                              // shallows: the bed shows through
+          box("#4f92b8", 0, 0, S, S);
+          box("#c2b083", 2, 9, 3, 2); box("#c2b083", 10, 3, 3, 2); box("#c2b083", 12, 12, 2, 2); box("#a9d6ee", 3, 4, 5, 1); box("#a9d6ee", 7, 8, 5, 1);
+        } else if (k === 9) {                              // wooden bridge
+          box("#24170d", 0, 0, S, S);
+          for (var i = 0; i < 4; i++) { box(i % 2 ? "#94632f" : "#a8743a", 0, i * 4, S, 3); box("#4a2f16", 2, i * 4 + 1, 1, 1); box("#4a2f16", 13, i * 4 + 1, 1, 1); }
+        } else if (k === 10) {                             // concrete: a slab without steel's shine
+          box("#8d8d88", 0, 0, S, S);
+          box("#a9a9a3", 0, 0, S, 1); box("#5e5e5a", 0, S - 2, S, 2); box("#5e5e5a", S - 2, 0, 2, S);
+          box("#6f6f6a", 3, 3, 2, 2); box("#6f6f6a", 10, 3, 2, 2); box("#6f6f6a", 3, 10, 2, 2); box("#6f6f6a", 10, 10, 2, 2);
+        } else if (k === 11) {                             // rubble
+          box("#8d8d88", 2, 2, 5, 4); box("#5e5e5a", 2, 5, 5, 2); box("#a9a9a3", 10, 4, 4, 3); box("#5e5e5a", 10, 7, 4, 1);
+          box("#8d8d88", 4, 10, 4, 3); box("#5e5e5a", 4, 13, 4, 1); box("#75756f", 11, 11, 3, 3);
+        } else if (k === 12) {                             // tank trap: crossed beams
+          for (var d = 1; d < S - 3; d++) { box("#7c828e", d, d, 3, 3); box("#7c828e", S - 3 - d, d, 3, 3); }
+          for (d = 1; d < S - 3; d++) { box("#d5dae4", d, d, 1, 1); box("#d5dae4", S - 3 - d, d, 1, 1); }
+        } else if (k === 13) {                             // sandbags, two courses
+          box("#4d3f27", 0, 1, S, S - 2);
+          box("#cdb27e", 0, 2, 7, 5); box("#cdb27e", 8, 2, 8, 5); box("#cdb27e", 0, 9, 3, 5); box("#cdb27e", 4, 9, 8, 5); box("#cdb27e", 13, 9, 3, 5);
+          box("#a88d5b", 0, 6, 7, 1); box("#a88d5b", 8, 6, 8, 1); box("#a88d5b", 0, 13, 3, 1); box("#a88d5b", 4, 13, 8, 1); box("#a88d5b", 13, 13, 3, 1);
+        } else if (k === 14) {                             // barrel
+          box("#b3301f", 4, 1, 8, 14); box("#b3301f", 3, 3, 10, 10); box("#e2553f", 5, 2, 3, 12); box("#f3e9da", 3, 6, 10, 3);
+        } else if (k === RAILS) {                          // one of the two rails, and its half of the sleepers
+          box("#35322d", 0, 0, S, S);
+          for (var j = 2; j < S; j += 8) if (upright) box("#6e5232", 0, j, S, 4); else box("#6e5232", j, 0, 4, S);
+          if (upright) { box("#7c828e", 6, 0, 4, S); box("#d5dae4", 7, 0, 2, S); } else { box("#7c828e", 0, 6, S, 4); box("#d5dae4", 0, 7, S, 2); }
+        }
+      }
+
+      // Rails follow the longer of the two rows of them that a cell is in.
+      function upright(cells, x, y) {
+        function row(dx, dy) { for (var n = 0, i = x, j = y; i >= 0 && j >= 0 && i < N && j < N && cells[j * N + i] === RAILS; i += dx, j += dy) n++; return n; }
+        return row(0, 1) + row(0, -1) > row(1, 0) + row(-1, 0);
+      }
+
+      // A pad: a plate with the sign of what it gives, as large as the block it is laid in.
+      function pad(c, k, px, py, S) {
+        var u = S / 16, color = k === 15 ? "#5fe08a" : k === 16 ? "#ffb32e" : "#6db7ff";
+        function box(paint, x, y, w, h) { c.fillStyle = paint; c.fillRect(px + x * u, py + y * u, w * u, h * u); }
+        box(color, 0, 0, 16, 16); box("#26282d", 1, 1, 14, 14);
+        if (k === 15) { box(color, 7, 3, 2, 10); box(color, 3, 7, 10, 2); }                                      // a plate back
+        else if (k === 16) for (var i = 0; i < 3; i++) { box(color, 3 + i * 4, 6, 2, 7); box("#fff1cc", 3 + i * 4, 4, 2, 2); }  // shells
+        else {                                                                                                // another tank
+          box(color, 3, 5, 8, 1); box(color, 9, 4, 1, 3); box(color, 10, 3, 1, 5); box(color, 11, 5, 2, 1);
+          box(color, 5, 10, 8, 1); box(color, 6, 9, 1, 3); box(color, 5, 8, 1, 5); box(color, 3, 10, 2, 1);
+        }
+      }
+
+      function draw(cells, objects, clocks) {
         var c = $("map").getContext("2d"), S = 16;
         c.fillStyle = "#1b1a18"; c.fillRect(0, 0, N * S, N * S);
-        for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
-          var k = cells[y * N + x], px = x * S, py = y * S;
-          if (k === 1) {                                   // brick: two courses, staggered joints
-            c.fillStyle = "#5c2b19"; c.fillRect(px, py, S, S);
-            c.fillStyle = "#c95a2b";
-            c.fillRect(px, py, 7, 7); c.fillRect(px + 8, py, 7, 7);
-            c.fillRect(px + 4, py + 8, 7, 7); c.fillRect(px + 12, py + 8, 4, 7); c.fillRect(px, py + 8, 3, 7);
-          } else if (k === 2) {                            // steel
-            c.fillStyle = "#666b75"; c.fillRect(px, py, S, S);
-            c.fillStyle = "#edf0f7"; c.fillRect(px, py, S, 2); c.fillRect(px, py, 2, S);
-            c.fillStyle = "#c3c7d1"; c.fillRect(px + 4, py + 4, 8, 8);
-          } else if (k === 3) {                            // water
-            c.fillStyle = "#1a428c"; c.fillRect(px, py, S, S);
-            c.fillStyle = "#73a8f2"; c.fillRect(px + 2, py + 4, 6, 2); c.fillRect(px + 9, py + 11, 5, 2);
-          } else if (k === 4) {                            // ice
-            c.fillStyle = "#b8ccdf"; c.fillRect(px, py, S, S);
-            c.fillStyle = "#e9f1f8"; c.fillRect(px + 3, py + 3, 4, 2); c.fillRect(px + 9, py + 10, 4, 2);
-          } else if (k === 5) {                            // trees
-            c.fillStyle = "#1f5a28"; c.fillRect(px, py, S, S);
-            c.fillStyle = "#3f9a45"; c.fillRect(px + 2, py + 2, 5, 5); c.fillRect(px + 9, py + 8, 5, 5);
-          }
-        }
+        for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) tile(c, cells[y * N + x], x * S, y * S, S, cells[y * N + x] === RAILS && upright(cells, x, y));
+        if (objects) modern(c, cells, objects, clocks, S);
         c.fillStyle = "#facc40";                           // the eagle
         c.fillRect(12 * S + 6, 24 * S + 8, 20, 16); c.fillRect(12 * S + 2, 24 * S + 4, 8, 8); c.fillRect(12 * S + 22, 24 * S + 4, 8, 8);
         c.strokeStyle = "#8cbfff"; c.lineWidth = 2;        // where the enemy enters
@@ -201,6 +297,80 @@
         $("mapbox").hidden = false;
       }
 
+      // What only a stage for the modern battles has.
+      function modern(c, cells, objects, clocks, S) {
+        function is(x, y, k) { return x >= 0 && y >= 0 && x < N && y < N && cells[y * N + x] === k; }
+        var x, y, i, done = {};
+        c.fillStyle = "#bdb59e";                           // the line down the middle of a road two cells wide
+        for (y = 0; y < N; y++) for (x = 0; x < N; x++) {
+          if (!is(x, y, 6) || !is(x + 1, y + 1, 6) || !is(x + 1, y, 6) || !is(x, y + 1, 6)) continue;
+          if (y % 2 === 0 && !is(x - 1, y, 6) && !is(x + 2, y, 6)) c.fillRect((x + 1) * S - 1, y * S + 8, 2, S);
+          else if (x % 2 === 0 && !is(x, y - 1, 6) && !is(x, y + 2, 6)) c.fillRect(x * S + 8, (y + 1) * S - 1, S, 2);
+        }
+        clocks.forEach(function (k) {                      // half of a cell is the ground it turns into
+          for (var y = k.y; y < k.y + k.h; y++) for (var x = k.x; x < k.x + k.w; x++) {
+            if (!is(x, y, k.a) && !is(x, y, k.b)) continue;
+            c.save(); c.beginPath(); c.moveTo((x + 1) * S, y * S); c.lineTo((x + 1) * S, (y + 1) * S); c.lineTo(x * S, (y + 1) * S); c.closePath(); c.clip();
+            c.fillStyle = "#1b1a18"; c.fillRect(x * S, y * S, S, S);
+            tile(c, is(x, y, k.a) ? k.b : k.a, x * S, y * S, S);
+            c.restore();
+          }
+          c.strokeStyle = "#f2f2ea"; c.lineWidth = 2; c.setLineDash([6, 4]);
+          c.strokeRect(k.x * S + 1, k.y * S + 1, k.w * S - 2, k.h * S - 2); c.setLineDash([]);
+        });
+        for (y = 0; y < N; y++) for (x = 0; x < N; x++) {
+          var k = cells[y * N + x];
+          if (k < 15 || k > 17 || done[y * N + x]) continue;
+          var whole = is(x + 1, y, k) && is(x, y + 1, k) && is(x + 1, y + 1, k) && !done[y * N + x + 1];
+          if (whole) done[y * N + x + 1] = done[(y + 1) * N + x] = done[(y + 1) * N + x + 1] = true;
+          pad(c, k, x * S, y * S, whole ? 2 * S : S);
+        }
+        for (i = 0; i < objects.length; i++) {             // (where the mines lie shows in the battle, to whoever is near)
+          var o = objects[i], mx = (o.x + 1) * S, my = (o.y + 1) * S;
+          if (o.kind === CRATE) {
+            c.fillStyle = "#3b2a17"; c.fillRect(mx - 9, my - 9, 18, 18);
+            c.fillStyle = "#a9773c"; c.fillRect(mx - 8, my - 8, 16, 16);
+            c.fillStyle = ["#a9773c", "#ffb32e", "#ccdef2", "#ff5c3d", "#4de66b", "#cc73ff", "#3894ff"][o.a] || "#a9773c";
+            c.fillRect(mx - 8, my - 3, 16, 6); c.fillRect(mx - 3, my - 8, 6, 16);
+          } else if (o.kind === VEHICLE) {
+            var dx = o.dir === 1 ? -1 : o.dir === 3 ? 1 : 0, dy = o.dir === 0 ? -1 : o.dir === 2 ? 1 : 0;
+            if (o.a === DRONE) {                             // four rotors around a red eye
+              c.fillStyle = "#c9ccd3"; [-11, 4].forEach(function (a) { [-11, 4].forEach(function (b) { c.fillRect(mx + a, my + b, 7, 7); }); });
+              c.fillStyle = "#2a2b30"; c.fillRect(mx - 5, my - 5, 10, 10); c.fillStyle = "#d9402f"; c.fillRect(mx - 3, my - 3, 6, 6);
+              continue;
+            }
+            if (o.a === GUNBOAT) {                           // a hull with its bow ahead, and a gun that looks everywhere
+              c.fillStyle = "#c9ccd3"; if (dx) c.fillRect(mx - 14, my - 7, 28, 14); else c.fillRect(mx - 7, my - 14, 14, 28);
+              c.fillStyle = "#1a428c"; [-7, 3].forEach(function (side) { c.fillRect(mx + (dx ? (dx > 0 ? 8 : -14) : side), my + (dy ? (dy > 0 ? 8 : -14) : side), dx ? 6 : 4, dy ? 6 : 4); });
+              c.fillStyle = "#d9402f"; c.fillRect(mx - 6, my - 6, 12, 12); c.fillStyle = "#f3b7ae"; c.fillRect(mx - 3, my - 3, 6, 6);
+              continue;
+            }
+            if (o.a === FORTRESS) {                          // twice as large as any other, with a second gun on top
+              mx += S; my += S;
+              c.fillStyle = "#2a2b30"; c.fillRect(mx - 28, my - 28, 56, 56);
+              c.fillStyle = "#d9402f"; if (dx) c.fillRect(mx - 26, my - 18, 52, 36); else c.fillRect(mx - 18, my - 26, 36, 52);
+              c.fillStyle = "#8f2417"; c.fillRect(mx - 13, my - 13, 26, 26);
+              c.fillStyle = "#f3b7ae"; c.fillRect(mx + Math.min(0, dx * 30) - (dx ? 0 : 4), my + Math.min(0, dy * 30) - (dy ? 0 : 4), dx ? 30 : 8, dy ? 30 : 8); c.fillRect(mx - 7, my - 7, 14, 14);
+              c.fillStyle = "#2a2b30"; c.fillRect(mx - 3, my - 3, 6, 6);
+              continue;
+            }
+            c.fillStyle = "#2a2b30"; c.fillRect(mx - 12, my - 12, 24, 24);
+            c.fillStyle = "#d9402f"; if (dx) c.fillRect(mx - 11, my - 7, 22, 14); else c.fillRect(mx - 7, my - 11, 14, 22);
+            if (o.a === BUNKER) {                            // a slab as large as its block, with a slit towards its front
+              c.fillStyle = "#8d8d88"; c.fillRect(mx - 14, my - 14, 28, 28); c.fillStyle = "#5e5e5a"; c.fillRect(mx - 9, my - 9, 18, 18);
+              c.fillStyle = "#d9402f"; c.fillRect(mx - (dx ? 2 : 7) + dx * 12, my - (dy ? 2 : 7) + dy * 12, dx ? 4 : 14, dy ? 4 : 14);
+            }
+            c.fillStyle = "#f3b7ae"; c.fillRect(mx - 4, my - 4, 8, 8);
+            c.fillRect(mx + Math.min(0, dx * 14) - (dx ? 0 : 2), my + Math.min(0, dy * 14) - (dy ? 0 : 2), dx ? 14 : 4, dy ? 14 : 4);
+          } else if (o.kind === OUTPOST) {                   // a flag in its owner's colour, in a ring
+            var paint = ["#c9ccd3", "#ffd166", "#e2553f"][o.a];
+            c.strokeStyle = paint; c.lineWidth = 2; c.strokeRect(mx - 13, my - 13, 26, 26);
+            c.fillStyle = "#f2f2ea"; c.fillRect(mx - 5, my - 10, 2, 20);
+            c.fillStyle = paint; c.fillRect(mx - 3, my - 10, 12, 8);
+          }
+        }
+      }
+
       function show(kind, name, about) {
         $("kind").textContent = kind;
         $("name").textContent = name;
@@ -208,36 +378,169 @@
         document.title = name + " · Tank Battle: Firefall City";
       }
 
-      var stage = value("s1."), day = value("d="), seed = value("r=");
-      // The game takes the same text after its own scheme.
-      if (stage || day || seed) $("open").href = "firefallcity://play?" + hash;
+      function nameIn(bytes, body) {
+        try { return new TextDecoder("utf-8").decode(bytes.subarray(body)).trim(); } catch (e) { return ""; }
+      }
 
-      if (stage) {
+      function count(label, n) {
+        if (!n) return;
+        var dt = document.createElement("dt"), dd = document.createElement("dd");
+        dt.textContent = label; dd.textContent = "× " + n; dd.className = "none";
+        $("tanks").appendChild(dt); $("tanks").appendChild(dd);
+      }
+
+      // The stage in an s2 link, "newer" for one that is laid out in another way, or null for one the game would call damaged, or not know.
+      function modernStage(bytes) {
+        if (bytes.length && bytes[0] > 31) return "newer";
+        var i, p = OBJECTS2, s = { cells: new Uint8Array(N * N), queue: [], objects: [], clocks: [] };
+        if (bytes.length < p + 2 || bytes[p] > 16 || bytes.length < p + 1 + bytes[p] * 5 + 1) return null;
+        for (i = 0; i < N * N; i++) if ((s.cells[i] = bits(bytes, CELLS2 + i * 5, 5)) > RAILS) return null;
+        for (i = 0; i < 20; i++) {
+          var vehicle = bits(bytes, QUEUE2 + i * 5, 5);
+          if (QUEUED.indexOf(vehicle) < 0) return null;
+          s.queue.push(vehicle);
+        }
+        for (i = bytes[p++]; i > 0; i--, p += 5)
+          s.objects.push({ kind: bytes[p] & 15, dir: bytes[p] >> 4 & 3, a: bytes[p + 1], b: bytes[p + 2], x: bytes[p + 3], y: bytes[p + 4] });
+        if (bytes[p] > 2 || bytes.length < p + 1 + bytes[p] * 8) return null;
+        for (i = bytes[p++]; i > 0; i--, p += 8)
+          s.clocks.push({ x: bytes[p], y: bytes[p + 1], w: bytes[p + 2], h: bytes[p + 3], a: bytes[p + 4], b: bytes[p + 5], period: bytes[p + 6] * 30, phase: bytes[p + 7] * 30 });
+        s.name = nameIn(bytes, p);
+        var good = s.objects.every(function (o) {
+          var size = o.kind === VEHICLE && o.a === FORTRESS ? 4 : 2;
+          return o.kind >= CRATE && o.kind <= OUTPOST && o.x <= N - size && o.y <= N - size
+            && (o.kind !== VEHICLE || o.a === BUNKER || o.a === GUNBOAT || QUEUED.indexOf(o.a) >= 0) && (o.kind !== OUTPOST || o.a <= 2);
+        }) && s.clocks.every(function (k) { return k.x + k.w <= N && k.y + k.h <= N && k.a <= RAILS && k.b <= RAILS; });
+        return good ? s : null;
+      }
+
+      // ---- a challenge ----
+      // TankApp.StageLink.TryParseChallenge refuses the same, for the same reason (ChallengeLinkTests runs this script beside it). Only two things
+      // are the game's alone to say: whether a map that comes along can be played, and whether its day has come.
+      var BUILTIN = 1, DISTRICT = 2, DAY = 3, RAID = 4, RUN = 5, CARRIED = 6;
+      var MODERN = 1, VETERAN = 16;
+      var EPOCH = Date.UTC(2026, 9, 31);                   // the day before is number 0 (SeasonCampaigns.Epoch is number 1)
+
+      // The game's modules (TankCore.ModuleCatalog), each list by the module's number: what a running gear carries at mark 1 and from mark 2 on, and the
+      // largest gun it takes; a hull's weight at those marks; a gun's size and weight; a piece's
+      // weight at those marks, whether it is worked by the button, whether it needs belts.
+      var GEARS = [, [8, 9, 3], [4, 5, 2], [12, 14, 3], [6, 7, 3], [5, 6, 2]], LIGHT = 1;
+      var HULLS = [, [1, 0], [3, 3], [5, 5], [2, 2], [4, 4]];
+      var GUNS = [, [2, 2], [1, 1], [3, 4], [3, 4], [1, 1], [2, 2], [2, 3], [3, 5]];
+      var PIECES = [, [0, 0, 1, 0], [0, 0, 1, 0], [0, 0, 0, 0], [0, 0, 1, 0], [1, 1, 1, 0], [1, 1, 1, 0], [1, 1, 0, 0], [0, 0, 1, 0], [2, 1, 0, 1], [1, 1, 0, 1], [0, 0, 0, 0]];
+      var BELTS = [, 1, 0, 1, 1, 0], OVERLOAD = 2;
+
+      // Whether a tank of five bytes can be: "newer" for one with a module or a mark that isn't known here, false for one that nobody can build.
+      function tankIn(b, p) {
+        function number(i) { return b[p + i] & 63; }
+        function mark(i) { return b[p + i] >> 6; }
+        var known = [GEARS, HULLS, GUNS, PIECES, PIECES];
+        for (var i = 0; i < 5; i++) if ((b[p + i] || i < 3) && (!known[i][number(i)] || mark(i) > 2)) return "newer";
+        var gear = GEARS[number(0)], gun = GUNS[number(2)], one = PIECES[number(3)] || [0, 0, 0, 0], two = PIECES[number(4)];
+        if (gun[0] > gear[2]) return false;
+        if (two && (number(1) !== LIGHT || number(3) === number(4) || two[2])) return false;    // (a second piece that is worked by the button)
+        if ((one[3] || two && two[3]) && !BELTS[number(0)]) return false;
+        function weight(list, i) { return list[mark(i) ? 1 : 0]; }
+        return weight(HULLS[number(1)], 1) + gun[1] + weight(one, 3) + (two ? weight(two, 4) : 0) - weight(gear, 0) <= OVERLOAD;
+      }
+
+      // What a c1 link holds; "newer" for one of a kind that this page doesn't know, null for a damaged one.
+      function challengeIn(text) {
+        var b, p = 2;
+        try { b = bytesOf(text); } catch (e) { return null; }
+        function number(length) { var v = 0; while (length-- > 0) v = v * 256 + b[p++]; return v; }
+        if (b.length < 2 || b[0] > CARRIED) return "newer";
+        var kind = b[0], flags = b[1], place = kind === RUN ? 4 : kind === CARRIED ? 0 : kind === DAY || kind === RAID ? 2 : 1;
+        var c = { kind: kind, modern: (flags & MODERN) > 0, veteran: (flags & VETERAN) > 0, medals: flags >> 1 & 7 };
+        if (flags >= 2 * VETERAN || (c.veteran && kind !== DAY) || (c.medals && kind === RUN) || b.length !== 8 + (c.modern ? 15 : 0) + place) return "newer";
+        c.points = number(3); c.ticks = number(3);
+        for (var tank = 0; c.modern && tank < 3; tank++, p += 5) {                              // (the game draws them)
+          var can = tankIn(b, p);
+          if (can !== true) return can || null;
+        }
+        c.place = number(place);
+        if (kind === BUILTIN && c.place > 50 || kind === DISTRICT && c.place > 54) return "newer";
+        return kind === 0 || (place && !c.place) || (!c.modern && kind !== BUILTIN && kind !== DAY && kind !== CARRIED) ? null : c;
+      }
+
+      function dateOf(number) { return new Date(EPOCH + (number - 1) * 86400000).toISOString().slice(0, 10); }
+
+      function nameOf(c) {
+        return c.kind === BUILTIN ? t.stageN + c.place
+          : c.kind === DISTRICT ? t.districts[Math.floor((c.place - 1) / 6)] + " " + ((c.place - 1) % 6 + 1)
+          : c.kind === DAY ? dateOf(c.place) + (c.veteran ? " ♦" : "")
+          : c.kind === RAID ? t.raid + " " + dateOf(c.place)
+          : t.seed + ("0000000" + c.place.toString(16).toUpperCase()).slice(-8);
+      }
+
+      // What there is to beat, in the game's own figures. The stage that comes along keeps its name, map and list.
+      function showChallenge(c) {
+        var seconds = Math.floor(c.ticks / 60), rest = seconds % 60, stars = "";
+        for (var m = 0; m < 3; m++) stars += c.medals >> m & 1 ? "★" : "☆";
+        var carried = c.kind === CARRIED;
+        show(c.modern ? t.challengeModern : t.challenge, carried ? $("name").textContent : nameOf(c),
+          (c.kind === RUN ? t.aboutChallengeRun : t.aboutChallenge) + " " + (carried ? t.aboutChallengeStage + " " : "") + t.needsLatest);
+        $("big").textContent = t.toBeat + " " + c.points.toLocaleString("en-US") + "\u00a0· "
+          + (c.kind === RUN ? t.leg + c.ticks : Math.floor(seconds / 60) + ":" + (rest < 10 ? "0" : "") + rest + "\u00a0· " + stars);
+        $("big").hidden = false;
+      }
+
+      var newerStage = /[#?&]s[3-9]\.[A-Za-z0-9_-]/.test("#" + hash);
+      var challengeText = value("c1."), challenge = challengeText ? challengeIn(challengeText) : null;
+      if (challengeText) {
+        $("open").href = "firefallcity://play?" + hash;
+        if (!challenge || challenge === "newer") { show(t.challenge, t.none, challenge ? t.newer : t.bad); return; }
+        if (challenge.kind !== CARRIED) { showChallenge(challenge); return; }
+        if (!value("s1.") && !value("s2.") && !newerStage) { show(t.challenge, t.none, t.bad); return; }
+      }
+
+      var stage = value("s1."), stage2 = stage ? null : value("s2."), day = value("d="), seed = value("r="), expedition = value("x=");
+      // The game takes no other seed than this, and 0 is none (StageLink.TryParseExpedition).
+      var EXPEDITION = /^(?!0+$)[0-9A-Fa-f]{1,8}$/;
+      if (expedition && !EXPEDITION.test(expedition)) expedition = null;
+      // The game takes the same text after its own scheme.
+      if (stage || stage2 || day || seed || expedition) $("open").href = "firefallcity://play?" + hash;
+
+      if (!stage && !stage2 && newerStage) {
+        $("open").href = "firefallcity://play?" + hash;
+        show(challenge ? t.challenge : t.stage, t.none, t.newer);
+      } else if (stage2) {
+        var modernBytes, m;
+        try { modernBytes = bytesOf(stage2); } catch (e) { modernBytes = null; }
+        m = modernBytes && modernStage(modernBytes);
+        if (m === "newer") { show(challenge ? t.challenge : t.stage, t.none, t.newer); return; }
+        if (!m || challenge && !challenge.modern) { show(challenge ? t.challenge : t.stage, t.none, t.bad); return; } // (the classic rules can't have played it)
+        reserved(m.cells, m.queue.indexOf(FORTRESS) >= 0);
+        show(t.stage, m.name || t.untitled, t.aboutModern);
+        $("hint").textContent = t.hint;
+        draw(m.cells, m.objects, m.clocks);
+        t.vehicles.forEach(function (label, k) { count(label, m.queue.filter(function (v) { return v === QUEUED[k]; }).length); });
+        [[t.placed, VEHICLE], [t.crates, CRATE], [t.mines, MINE], [t.outposts, OUTPOST]].forEach(function (thing) {
+          count(thing[0], m.objects.filter(function (o) { return o.kind === thing[1]; }).length);
+        });
+        $("tanks").hidden = false;
+        if (challenge) showChallenge(challenge);
+      } else if (stage) {
         var bytes;
         try { bytes = bytesOf(stage); } catch (e) { bytes = null; }
-        if (!bytes || bytes.length < BODY) { show(t.stage, t.none, t.bad); return; }
-        var cells = new Uint8Array(N * N), i;
-        for (i = 0; i < N * N; i++) cells[i] = Math.min(5, bits(bytes, i * 3, 3));
+        var cells = new Uint8Array(N * N), i, good = !!bytes && bytes.length >= BODY;
+        for (i = 0; good && i < N * N; i++) good = (cells[i] = bits(bytes, i * 3, 3)) <= 5;
+        if (!good) { show(challenge ? t.challenge : t.stage, t.none, t.bad); return; }
         reserved(cells);
         var counts = [0, 0, 0, 0];
         for (i = 0; i < 20; i++) counts[bits(bytes, TERRAIN * 8 + i * 2, 2)]++;
-        var name = "";
-        try { name = new TextDecoder("utf-8").decode(bytes.subarray(BODY)).trim(); } catch (e) { name = ""; }
-        show(t.stage, name || t.untitled, t.aboutStage);
+        show(t.stage, nameIn(bytes, BODY) || t.untitled, t.aboutStage);
         $("hint").textContent = t.hint;
         draw(cells);
-        var dl = $("tanks");
-        [t.basic, t.fast, t.power, t.armor].forEach(function (label, k) {
-          if (!counts[k]) return;
-          var dt = document.createElement("dt"), dd = document.createElement("dd");
-          dt.textContent = label; dd.textContent = "× " + counts[k]; dd.className = "none";
-          dl.appendChild(dt); dl.appendChild(dd);
-        });
-        dl.hidden = false;
+        [t.basic, t.fast, t.power, t.armor].forEach(function (label, k) { count(label, counts[k]); });
+        $("tanks").hidden = false;
+        if (challenge) showChallenge(challenge);
       } else if (day && /^\d{8}$/.test(day)) {
         show(t.day, day.slice(0, 4) + "-" + day.slice(4, 6) + "-" + day.slice(6, 8), t.aboutDay);
       } else if (seed) {
         show(t.run, t.seed + seed.toUpperCase(), t.aboutRun);
+      } else if (expedition) {
+        show(t.expedition, t.seed + expedition.toUpperCase(), t.aboutExpedition);
       } else {
         show(t.stage, t.none, t.aboutNone);
       }

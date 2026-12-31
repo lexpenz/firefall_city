@@ -39,14 +39,14 @@
   <main id="main" class="wrap doc doc-page">
     <p class="label">tank battle: firefall city</p>
     <h1 class="chunky">Zásady ochrany soukromí</h1>
-    <p class="updated">naposledy aktualizováno · 18. prosince 2026</p>
+    <p class="updated">naposledy aktualizováno · 31. prosince 2026</p>
 
     <div class="callout">
       <p class="label">ve zkratce</p>
       <p>
         Tank Battle: Firefall City nemá reklamy, analytiku, vlastní účty ani sledování. Váš postup a nastavení
-        zůstávají ve vašem zařízení. Hra ve dvou komunikuje jen s druhým zařízením ve vaší místní síti. Game
-        Center, služba Applu, se používá, jen když ji zapnete: v nastavení hry, nebo otevřením žebříčků z
+        zůstávají ve vašem zařízení. Hra více hráčů komunikuje jen se zařízeními ostatních hráčů ve vaší místní
+        síti. Game Center, služba Applu, se používá, jen když ji zapnete: v nastavení hry, nebo otevřením žebříčků z
         titulní obrazovky. My, vývojář, nedostáváme vůbec žádná data. Na Androidu
         posílá platební knihovna Googlu společnosti Google technické údaje o zařízení (část <a href="#purchases">05</a>).
       </p>
@@ -69,8 +69,8 @@
     <h2><span class="num">02</span>Co se ukládá ve vašem zařízení</h2>
     <p>Hra si ve vlastním úložišti ve vašem zařízení, a jen tam, uchovává několik věcí:</p>
     <ul>
-      <li><strong>Postup:</strong> které úrovně máte odemčené, vaše skóre a medaile a počet dní v řadě.</li>
-      <li><strong>Nákupy a nátěry:</strong> co podle obchodu máte zakoupeno a jaký nátěr má váš tank.</li>
+      <li><strong>Postup:</strong> které úrovně máte odemčené, vaše skóre, medaile a počet dní v řadě, vaše dílna s plánky, moduly, šrotem a díly, vaše kontrakty, nedokončená expedice a celkové součty, například počet odehraných bitev, počet zničených vozidel a odehraný čas.</li>
+      <li><strong>Nákupy a vzhled:</strong> co podle obchodu máte zakoupeno, a vaše čety s nátěry a maskovacími vzory, které mají na sobě.</li>
       <li><strong>Nastavení:</strong> například jazyk a zda jsou zapnuté cheaty.</li>
       <li><strong>Vaše úrovně a kampaně:</strong> ty, které postavíte nebo naimportujete.</li>
       <li><strong>Denní připomínka:</strong> je vypnutá, dokud ji nezapnete. Připomínky si pak vaše zařízení plánuje samo: žádná služba push se nepoužívá a nikam se nic neposílá.</li>
@@ -81,22 +81,29 @@
       a my do nich nevidíme.
     </p>
 
-    <h2><span class="num">03</span>Hra ve dvou v místní síti</h2>
+    <h2><span class="num">03</span>Hra více hráčů v místní síti</h2>
     <p>
-      Při hře ve dvou se zařízení najdou ve vaší Wi-Fi pomocí Bonjour (vyhledávání v místní síti) a pak si hru
-      vyměňují přímo, ze zařízení do zařízení. Tento provoz zůstává ve vaší místní síti: nic nejde přes internet
-      a mezi zařízeními není žádný server.
+      Při hře více hráčů se dvě až čtyři zařízení najdou ve vaší Wi-Fi pomocí Bonjour (vyhledávání v místní
+      síti) a pak si herní data vyměňují přímo, ze zařízení do zařízení. Když hrajete ve třech nebo ve čtyřech,
+      jdou data přes zařízení hostitele. Tento provoz zůstává ve vaší místní síti: nic nejde přes internet a
+      mezi zařízeními není žádný server.
     </p>
     <ul>
       <li>
-        Na iPhonu, iPadu a Macu systém požádá o oprávnění <strong>Místní síť</strong>, když poprvé hrajete ve
-        dvou. Používá se jen k tomuto účelu. Kdykoli ho můžete změnit v Nastavení (na Macu v Nastavení systému)
-        &rarr; Soukromí a zabezpečení &rarr; Místní síť.
+        Na iPhonu, iPadu a Macu systém požádá o oprávnění <strong>Místní síť</strong>, když poprvé hrajete s
+        někým dalším. Používá se jen k tomuto účelu. Kdykoli ho můžete změnit v Nastavení (na Macu v Nastavení
+        systému) &rarr; Soukromí a zabezpečení &rarr; Místní síť.
       </li>
-      <li>Hra komunikuje jen se zařízením druhého hráče, a jen dokud spolu hrajete.</li>
       <li>
-        Zařízení si také sdělí, jaký nátěr a jaké odznaky má každý hráč, aby tanky vypadaly na obou obrazovkách
-        stejně.
+        Po připojení hra komunikuje jen se zařízeními ostatních hráčů, a jen dokud spolu hrajete. Dokud se může
+        někdo připojit nebo vrátit, zařízení hostitele také oznamuje ve vaší síti svůj název, aby ho ostatní
+        našli.
+      </li>
+      <li>
+        Zařízení si předávají to, co hra potřebuje: názvy zařízení, abyste viděli, kdo hraje; nátěr, maskovací
+        vzor a odznaky každého hráče, aby tanky vypadaly na všech obrazovkách stejně; v moderních bitvách tři
+        tanky z čety každého hráče; úroveň, kterou hostitel vybral, a to i takovou, kterou sám postavil; a co
+        který hráč během bitvy dělá.
       </li>
     </ul>
 
@@ -107,22 +114,32 @@
       pošlete, a nikdy k nám. Importované soubory se čtou ve vašem zařízení.
     </p>
     <p>
+      Stejně funguje i záloha. V nastavení hry si můžete uložit svůj postup jako soubor <code>.cotsave</code>,
+      spolu s vlastními úrovněmi a s kampaněmi, které jste naimportovali. Soubor se předá systémové nabídce
+      Sdílet nebo aplikaci Soubory a dostane se jen tam, kam ho sami pošlete, nikdy k nám. Nákupy a nastavení v
+      něm nejsou.
+    </p>
+    <p>
       Úroveň lze sdílet i odkazem. Celá úroveň je zapsaná přímo v odkazu (v části za znakem #), takže se nic
       nikam nenahrává: stránka <code>lexpenz.github.io/firefall_city/play/</code>, kterou odkaz otevře, ho
       přečte ve vašem prohlížeči, nakreslí mapu a předá úroveň hře, a tato část odkazu se webovému serveru
       neposílá.
     </p>
     <p>
-      Po dokončené úrovni můžete sdílet kartu s výsledkem: obrázek s mapou, vašimi medailemi, časem a počtem
-      dní v řadě, spolu s takovým odkazem. Dostane se jen tam, kam ji sami pošlete.
+      Po bitvě můžete sdílet kartu s výsledkem: obrázek s mapou a údaji o bitvě, například s vašimi medailemi,
+      časem a počtem dní v řadě. Spolu s ní se posílá odkaz. Pokud vede do stejné bitvy, je v něm (opět za
+      znakem #) i váš výsledek, aby ho přítel mohl zkusit překonat: vaše body, medaile a čas (u expedice místo
+      času počet vyhraných bitev) a po moderní bitvě i vaše tři tanky. Čí výsledek to je, v odkazu nestojí.
+      Karta i odkaz se dostanou jen tam, kam je sami pošlete.
     </p>
 
     <h2 id="purchases"><span class="num">05</span>Volitelné nákupy</h2>
     <p>
-      Velitelská edice (s cheat módem), balíček nátěrů pro tank a medaile za podporu se kupují přes Apple App Store
-      nebo Google Play, které celou platbu vyřizují. Vaše platební údaje, Apple ID, účet Google ani jiné osobní
-      údaje nikdy nevidíme. Hra se obchodu jen ptá, co bylo zakoupeno, aby to mohla odemknout a obnovit na
-      vašich dalších zařízeních. Apple a Google tyto údaje zpracovávají podle vlastních zásad:
+      Velitelská edice (s cheat módem), balíček nátěrů a balíček čet pro vaše tanky, kampaň Pohraničí a medaile za
+      podporu se kupují přes Apple App Store nebo Google Play, které celou platbu vyřizují. Vaše platební údaje,
+      Apple ID, účet Google ani jiné osobní údaje nikdy nevidíme. Hra se obchodu jen ptá, co bylo zakoupeno, aby
+      to mohla odemknout a obnovit na vašich dalších zařízeních. Apple a Google tyto údaje zpracovávají podle
+      vlastních zásad:
       <a href="https://www.apple.com/cz/legal/privacy/">Zásady ochrany osobních údajů Apple</a>,
       <a href="https://policies.google.com/privacy?hl=cs">Zásady ochrany soukromí Google</a>.
     </p>
@@ -137,10 +154,11 @@
     <h2><span class="num">06</span>Game Center</h2>
     <p>
       Game Center je služba Applu a hra ji používá, jen když ji zapnete: v nastavení hry, nebo otevřením
-      žebříčků z titulní obrazovky. Po instalaci je vypnutá. Dokud je zapnutá, hra se přihlásí účtem Game
-      Center vašeho zařízení a do žebříčků Applu posílá
-      čtyři čísla: vaši nejdelší řadu dní, počet získaných medailí, součet bodů kampaně a nejlepší výsledek
-      náhodné hry. Apple je ukazuje ostatním hráčům pod vaší přezdívkou v Game Center a zpracovává je podle
+      žebříčků z titulní obrazovky. Po instalaci je Game Center vypnutý. Dokud je zapnutý, hra se přihlašuje účtem Game
+      Center vašeho zařízení a do žebříčků Applu posílá sedm čísel: vaši nejdelší řadu dní; z klasických bitev
+      počet medailí, součet bodů kampaně a nejlepší výsledek náhodné hry; z moderních bitev počet medailí, počet
+      medailí z denních nájezdů a nejvyšší počet bitev vyhraných v jedné expedici. Apple je ukazuje ostatním
+      hráčům pod vaší přezdívkou v Game Center a zpracovává je podle
       <a href="https://www.apple.com/cz/legal/privacy/">Zásad ochrany osobních údajů Apple</a>. My z toho
       nedostáváme nic.
     </p>

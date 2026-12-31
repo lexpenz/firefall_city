@@ -42,26 +42,41 @@ stays in the system sans. Dark only, like the game.
 
 `assets/` holds the app icon (`app-icon.svg`, copied from `Docs/icon/` in the
 game repo, plus PNG exports), `og-image.jpg` (link preview) and `game/`: the
-hero background, six terrain tiles, the menu cursor and the gallery shots
-per language. All of them are cut from the store screenshots in
-`fastlane/screenshots/` by `tools/site_images.py` in the game repo; run it
-again after retaking the screenshots.
+hero background, six terrain tiles, the menu cursor, the pictures of the gallery
+strip and the two beside the sections on modern battles and on playing together.
+The workshop has words in it, so there is one picture of it per language
+(`game/en/`, `game/cs/`, `game/ru/`); all others do for every language.
+
+`tools/site_images.py` in the game repo cuts them, all but the cursor, from the
+raw store media: the game's own frames before the store's captions are laid over
+them. They lie in `fastlane/media_raw/` of the main checkout, which Git ignores,
+so from a worktree say where:
+
+    python3 tools/site_images.py <main checkout>/fastlane/media_raw
+
+Run it again after rendering the media, and look at every picture then: each is
+cut for the one moment its frame shows.
 
 ## Stage links (`play/`)
 
 `play/index.html` is where the game's links point (`TankApp.StageLink` in the
 game repo): `…/play/#s1.<stage>` holds a whole stage in the link, `#d=20261214`
-names a day's stage and `#r=7A3C9F12` a random run's seed. Its inline script
+names a day's stage, `#r=7A3C9F12` a random run's seed and `#x=7A3C9F12` an
+expedition's; `#s2.<stage>` holds a stage for the modern battles, and `#c1.<challenge>`
+a battle with a friend's result to beat, behind which the stage's own `&s1.` or `&s2.`
+stands where it is nobody else's. Its inline script
 reads the fragment in the browser (a fragment is never sent to a server), draws
 the map and offers OPEN IN THE GAME (`firefallcity://play?…`, the game's URL
 scheme) and the store page. English, Czech and Russian by the browser's
 language; `noindex`. Publish it with the game version that makes such links
-(1.3); until then nothing links to it.
+(1.3); until then nothing links to it. Of `#s2.`, `#x=` and `#c1.` it says that they need
+the latest version of the game: publish it again with the release that brings the
+modern battles, whose number can be named there then.
 
-## When the game is live
+## Store links
 
-Replace the "App Store · Google Play · coming soon" chips in the three
-`index.html` files with links to the store pages.
+The three `index.html` files link to the App Store and to Google Play, at the
+top and at the end; `play/` leads to the store of the visitor's device.
 
 ## Editing the policies
 
